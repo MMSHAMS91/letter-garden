@@ -102,13 +102,13 @@ h1{margin:0;font-size:clamp(38px,11vw,60px);line-height:1.05;text-align:center}
 .bit{position:absolute;width:16px;height:16px;border-radius:50%;z-index:9;pointer-events:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .fly{animation:fly 9s ease-in-out infinite alternate}@keyframes fly{to{transform:translate(60px,-26px)}}
-@media(max-height:660px){#letters .word{min-height:0;font-size:26px}#letters .bubble.q+.animal{width:min(44vw,26vh)}#letters .bubble.q:has(.sm)+.animal{width:20vh}#tray{padding-bottom:4px}}
+@media(max-height:660px) and (orientation:portrait){#letters .word{min-height:0;font-size:26px}#letters .bubble.q+.animal{width:min(44vw,26vh)}#letters .bubble.q:has(.sm)+.animal{width:20vh}#tray{padding-bottom:4px}}
 @media(min-height:640px){#letters{padding-top:calc(78px + (100vh - 640px)*.36)}}
 @media(orientation:landscape) and (max-height:560px){
  .view{padding:64px 16px 10px}#home{padding-top:10px}h1{font-size:34px}#lang{margin-top:2px}#princess{display:none}
  #levels{padding-top:70px;gap:6px}#lvs{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#lvs b{font-size:26px}.bubble.q{font-size:34px}.bubble.q .emo{font-size:44px}#tray.many .cookie{width:min(10vw,24vh);font-size:26px}
  #letters,#numbers{display:grid;grid-template:minmax(0,1fr) minmax(0,1fr)/1fr 1fr;align-items:center;justify-items:center;column-gap:16px}
- #letters .animal{grid-area:1/2/3/3;width:min(62vh,40vw);margin:0}#letters .word{position:absolute;top:70px;inset-inline-end:5%}#tray{margin:0;padding:0}.cookie{width:min(13vw,28vh);font-size:min(7vw,13vh)}.bubble{min-height:80px;font-size:56px}.bubble::after{display:none}
+ #letters .animal,#letters .bubble.q:has(.sm)+.animal{grid-area:1/2/3/3;width:min(62vh,40vw);margin:0}#letters .word{position:absolute;top:70px;inset-inline-end:5%}#tray{margin:0;padding:0}.cookie{width:min(13vw,28vh);font-size:min(7vw,13vh)}.bubble{min-height:80px;font-size:56px}.bubble::after{display:none}
  #field{grid-area:1/1/3/2;margin:0}.fruit{height:26vh}#numTop .animal{width:26vh}#bk{display:flex;align-items:center;gap:14px;margin:0}#basket{height:44vh}#ok{height:56px;width:80px;margin:0;padding:10px}#modes .pic{height:64px}#modes .pic svg,#modes .pic .spr{height:62px}#win{gap:4px}#win .gift{width:70px;height:70px}
  #trace{flex-direction:row;justify-content:center;gap:24px}#pad{width:76vh;margin:0}#trace .word{margin:0}
 }
