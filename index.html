@@ -102,6 +102,7 @@ h1{margin:0;font-size:clamp(38px,11vw,60px);line-height:1.05;text-align:center}
 .bit{position:absolute;width:16px;height:16px;border-radius:50%;z-index:9;pointer-events:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .fly{animation:fly 9s ease-in-out infinite alternate}@keyframes fly{to{transform:translate(60px,-26px)}}
+@media(max-height:660px){#letters .word{min-height:0;font-size:26px}#letters .bubble.q+.animal{width:min(44vw,26vh)}#letters .bubble.q:has(.sm)+.animal{width:20vh}#tray{padding-bottom:4px}}
 @media(min-height:640px){#letters{padding-top:calc(78px + (100vh - 640px)*.36)}}
 @media(orientation:landscape) and (max-height:560px){
  .view{padding:64px 16px 10px}#home{padding-top:10px}h1{font-size:34px}#lang{margin-top:2px}#princess{display:none}
