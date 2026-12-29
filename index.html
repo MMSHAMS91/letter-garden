@@ -57,9 +57,9 @@ h1{margin:0;font-size:clamp(38px,11vw,60px);line-height:1.05;text-align:center}
 .bubble::after{content:"";position:absolute;bottom:-20px;left:50%;border:14px solid transparent;border-top-color:var(--milk);border-bottom:0;margin-left:-14px;filter:drop-shadow(0 6px 0 #d98fb0)}
 #levels{gap:18px;overflow-y:auto;touch-action:pan-y}#lvT{font-size:clamp(30px,8vw,44px)}#lvs{width:min(100%,560px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-block:auto;padding-bottom:12px}
 #lvs button{background:var(--milk);border-radius:26px;padding:10px 8px 8px;box-shadow:0 6px 0 #0003;display:grid;justify-items:center;gap:2px;font-size:clamp(16px,4.4vw,20px);touch-action:manipulation}
-#lvs b{font-size:clamp(26px,8vw,40px);line-height:1.5;white-space:nowrap}#lvs i{font-style:normal;letter-spacing:3px;color:#e0cfdf;line-height:1.1}#lvs i em{font-style:normal;color:#f2b705}
+#lvs b{font-size:clamp(26px,8vw,40px);line-height:1.5;white-space:nowrap}#lvs i{font-style:normal;letter-spacing:3px;color:#cdb3cb;line-height:1.1}#lvs i em{font-style:normal;color:#f2b705}
 .emo{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;line-height:1.15;font-weight:400}
-.bubble.q{flex:none;flex-wrap:wrap;gap:4px 14px;max-width:100%;font-size:clamp(40px,12.5vw,62px);line-height:1.5;padding:4px 20px}.bubble.q .emo{font-size:clamp(50px,15vw,76px)}
+.emo.pc{display:inline-block;width:1.3em;height:1.3em;line-height:0;vertical-align:middle}.bubble.q{flex:none;flex-wrap:wrap;gap:4px 14px;max-width:100%;font-size:clamp(40px,12.5vw,62px);line-height:1.5;padding:4px 20px}.bubble.q .emo{font-size:clamp(50px,15vw,76px)}
 .wd{display:inline-flex;gap:4px;align-items:center}.wd u{text-decoration:none;min-width:.95em;height:1.25em;line-height:1.2;border:4px dashed #d9a9c4;border-radius:14px;display:inline-grid;place-items:center;color:#d9a9c4}.wd u.ok{border:0;min-width:0;color:var(--rose)}
 .grp{display:flex;flex-wrap:wrap;justify-content:center;width:calc(var(--c)*30px);line-height:0}.grp span{width:30px;height:30px;padding:1px}.grp.sm{width:calc(var(--c)*20px)}.grp.sm span{width:20px;height:20px}.bubble.q:has(.sm)+.animal{width:min(40vw,22vh,220px);margin-top:14px}.grp .out{opacity:.22;filter:grayscale(1)}
 #tray.many{flex-wrap:wrap}#tray.many .cookie{width:min(20vw,100px);font-size:min(9.5vw,46px)}#tray.wide .cookie{font-size:min(9vw,44px)}#tray .cookie .emo{font-size:min(14vw,66px)}
@@ -186,7 +186,7 @@ const D={
   digits:[['M112 98L156 50V254'],['M88 104Q96 48 150 48Q216 54 206 116Q190 168 88 252H218'],['M92 76Q128 38 178 54Q222 90 182 130Q166 142 138 144Q218 144 214 202Q190 268 88 230'],['M160 48L82 184H226','M186 116V256'],['M204 52H110L102 138Q202 106 210 186Q196 268 90 232']]}
 };
 /* what each voice clip says: v/<language>/<key>.mp3. The text is read by the device if a clip is missing. */
-const line=key=>{if(key[1]===':')return key.slice(2);const [a,b,c]=key.split('-'),l=L.letters[b];return a==='eat'?L.eat(l):a==='find'?L.find(l):a==='miss'?L.miss(l):a==='word'?`${l.name}. ${l.word}`:a==='yes'?L.yes[b]:a==='num'?L.numName[b-1]:a==='want'?L.want(+c,L.fruit[b]):L[a]};
+const line=key=>{if(key[1]===':')return key.slice(2);const [a,b,c]=key.split('-'),l=L.letters[b];return a==='x'?WORD(b):a==='eat'?L.eat(l):a==='find'?L.find(l):a==='miss'?L.miss(l):a==='word'?`${l.name}. ${l.word}`:a==='yes'?L.yes[b]:a==='num'?L.numName[b-1]:a==='want'?L.want(+c,L.fruit[b]):L[a]};
 
 /* ---------- state ---------- */
 let st={lang:'ar',mute:false,gifts:0,know:{},stars:{}};
@@ -212,9 +212,9 @@ const yes=()=>'yes-'+(Math.random()*3|0), at=l=>L.letters.indexOf(l);
 const warm=()=>{for(const x of ['hello','no',...[0,1,2,3,4].flatMap(i=>['eat-'+i,'miss-'+i,'word-'+i]),...[1,2,3,4,5].map(i=>'num-'+i),'yes-0','yes-1','yes-2'])fetch(`v/${st.lang}/${x}.mp3`).catch(()=>{})};
 
 /* ---------- scene ---------- */
-const HORIZON={home:.6,letters:.56,numbers:.47,trace:.54}; /* where the grass starts in each picture */
+const HORIZON={space:.72,candy:.56,beach:.6,sea:.66,room:.66,snow:.47,home:.6,letters:.56,numbers:.47,trace:.54}; /* where the grass starts in each picture */
 function scene(){
- const W=innerWidth,H=innerHeight,m=mode||'home',w=Math.max(W,H*.5625),h=w/.5625,top=Math.min(0,Math.max(H-h,H*(W>H?.42:.55)-h*HORIZON[m]));
+ const W=innerWidth,H=innerHeight,m=lv&&lv.bg||mode||'home',z=HORIZON[m]>.7?1.16:HORIZON[m]>.62?1.08:1,w=Math.max(W,H*.5625*z),h=w/.5625,top=Math.min(0,Math.max(H-h,H*(W>H?.42:.55)-h*HORIZON[m]));
  const flip=m==='home'&&st.lang==='en'; /* the castle stands across from the princess */
  let o=`<div class="bg" style="background-image:url(bg/${m}.webp);width:${w}px;height:${h}px;left:${(W-w)/2}px;top:${top}px;${flip?'transform:scaleX(-1)':''}"></div>`;
  if(!mode){const n=Math.min(st.gifts,24),u=Math.min(W,H*.7);
@@ -240,6 +240,7 @@ const list=m=>m==='numbers'?LEVELS.numbers:LEVELS[m][st.lang];
 function levels(m){
  fx.pop();lv=null;round=0;show(m,'levels');$('pips').innerHTML='';$('lvT').textContent=L.modes[m==='numbers'?1:0];
  $('lvs').innerHTML=list(m).map(l=>{const n=Math.min(3,st.stars[st.lang+l.k]||0);return`<button data-k="${l.k}"><b dir="${l.ltr?'ltr':L.dir}">${typeof l.x==='function'?l.x():l.x}</b>${l.t[st.lang]||l.t}<i aria-label="${n}/3">${[0,1,2].map(i=>i<n?'<em>★</em>':'★').join('')}</i></button>`}).join('');
+ [...$('lvs').children].forEach((b,i)=>{const g=list(m)[i].bg||mode;b.style.backgroundImage=`linear-gradient(#fffaf5e6 58%,#fffaf580),url(bg/${g}.webp)`;b.style.backgroundSize='cover';b.style.backgroundPosition='50% 60%'});
  [...$('lvs').children].forEach((b,i)=>b.onclick=()=>start(m,list(m)[i]));
 }
 function start(m,l=null){fx.pop();lv=l;round=0;last=null;show(m,l&&l.v||m);next()}
@@ -282,6 +283,10 @@ function feed(o,b){
    t: right answer, b: bubble html, o: cookies, seq: tiles to place in order (word building), end: bubble after the answer */
 const WHO=['rabbit','duck','croc','fox','camel','ant','bear','cat','elephant'];
 const emo=e=>`<span class="emo">${e}</span>`;
+/* pictures: pics/<name>.webp. A word whose picture is not there yet shows its emoji. */
+const PICS=new Set('moon lion boy fish pen flag mountain rain books ear grapes dog monkey girl sun heart wave bread rose star bee leg lock tower salt nose snowman cookies bat hat bag map van hen bed web pig pin lip box'.split(' '));
+const DIG={ten:10,six:6,five:5,nine:9};
+const shape=x=>{const n=x.p||x.w;return DIG[n]?`<span class="emo" style="font-family:inherit;font-weight:700;color:var(--rose)">${DIG[n]}</span>`:WHO.includes(n)?`<span class="emo pc">${pic(n)}</span>`:PICS.has(n)?`<span class="emo pc"><img class="im" src="pics/${n}.webp" alt="" draggable="false"></span>`:emo(x.e)};
 function ask(o){
  q=o;q.step=0;if(o.seq)q.t=o.seq[0];
  $('la').innerHTML=pic(o.who||pick(WHO));$('lw').textContent='';$('lb').className='bubble q';$('lb').dir=o.dir||L.dir;$('lb').innerHTML=o.b;$('lb').setAttribute('aria-label',o.label||$('lb').textContent);
@@ -307,11 +312,13 @@ const EN={ /* short vowels, then long ones; picture beside each word */
  short:'cat🐱 bat🦇 hat🎩 bag👜 map🗺️ van🚐 hen🐔 bed🛏️ pen🖊️ ten🔟 web🕸️ leg🦵 pig🐷 pin📌 lip👄 six6️⃣ dog🐶 fox🦊 box📦 pot🍲 sun☀️ bus🚌 bug🐞 cup☕ nut🥜',
  long:'cake🎂 snake🐍 grape🍇 bike🚲 kite🪁 five5️⃣ nine9️⃣ dice🎲 rose🌹 bone🦴 nose👃 cone🍦 cube🧊 bee🐝 tree🌳 sheep🐑 feet🦶'};
 for(const k in EN)EN[k]=EN[k].split(' ').map(x=>{const w=x.match(/^[a-z]+/)[0];return{w,e:x.slice(w.length)}});
-EN.long.forEach(x=>{x.v=x.w.includes('ee')?'ee':x.w[x.w.length-3]+'_e'});EN.short.forEach(x=>{x.v=x.w[1]});
+EN.long.forEach(x=>{x.v=x.w.includes('ee')?'ee':x.w[x.w.length-3]+'_e'});EN.short.forEach(x=>{x.v=x.w[1]});EN.long.find(x=>x.w==='grape').p='grapes';
 /* fully vowelled, three letters, no long vowels, no shadda: [letters with their marks, picture] */
 const AR='قَ مَ ر🌙|جَ مَ ل🐪|أَ سَ د🦁|وَ لَ د👦|سَ مَ ك🐟|قَ لَ م🖊️|عَ لَ م🚩|جَ بَ ل⛰️|مَ طَ ر🌧️|كُ تُ ب📚|أُ ذُ ن👂|عِ نَ ب🍇|كَ لْ ب🐕|قِ رْ د🐒|بِ نْ ت👧|شَ مْ س☀️|قَ لْ ب❤️|بَ حْ ر🌊|خُ بْ ز🍞|وَ رْ د🌹|نَ جْ م⭐|نَ حْ ل🐝|نَ مْ ل🐜|رِ جْ ل🦵|قُ فْ ل🔒|بُ رْ ج🗼|مِ لْ ح🧂|أَ نْ ف👃|ثَ لْ ج❄️|كَ عْ ك🍪'
  .split('|').map(x=>{const [a,b,c]=x.split(' '),l=[...c][0];return{s:[a,b,l],w:a+b+l,e:c.slice(l.length),k:b[1]==='ْ'}});
-const MARKS=['َ','ُ','ِ'];
+'moon camel lion boy fish pen flag mountain rain books ear grapes dog monkey girl sun heart wave bread rose star bee ant leg lock tower salt nose snowman cookies'.split(' ').forEach((p,i)=>{AR[i].p=p;AR[i].a=i});
+const WORD=k=>AR[k]?AR[k].w:k, snd=x=>'x-'+(x.a??x.w); /* v/ar/x-<number>.mp3, v/en/x-<word>.mp3 */
+const MARKS=['َ','ُ','ِ'], mark=(c,m)=>(c==='أ'&&m==='ِ'?'إ':c)+m; /* hamza sits under the alef with a kasra */
 const others=(a,x,n,f=y=>y)=>shuffle([...new Set(a.filter(y=>f(y)!==f(x)).map(f))]).slice(0,n);
 const by=x=>x.w;
 
@@ -321,41 +328,41 @@ function vowelQ(set,pre){
  const o=shuffle([x.v,...shuffle(all.filter(v=>v!==x.v)).slice(0,2)]);
  const cells=[...x.w].map((c,i)=>{const hit=x.v==='ee'?c==='e':long?(i===x.w.length-3||i===x.w.length-1):i===1;return[c,hit]});
  const word=f=>`<span class="wd" dir="ltr">${cells.map(([c,h])=>h?f(c):c).join('')}</span>`;
- ask({id:pre+x.w,t:x.v,b:emo(x.e)+word(()=>'<u></u>'),end:emo(x.e)+word(c=>`<u class="ok">${c}</u>`),o:o.map(t=>({t})),tray:long?'wide':'',who:long?'princess':0,say:'t:'+x.w,after:['t:'+x.w],w:''});
+ ask({id:pre+x.w,t:x.v,b:shape(x)+word(()=>'<u></u>'),end:shape(x)+word(c=>`<u class="ok">${c}</u>`),o:o.map(t=>({t})),tray:long?'wide':'',who:long?'princess':0,say:snd(x),after:[snd(x)],w:''});
 }
 /* build the word from its letters */
 function buildEn(){
  const x=choose(EN.short,y=>'b'+y.w),seq=[...x.w],extra=pick(['a','e','i','o','u'].filter(v=>v!==x.v));
- ask({id:'b'+x.w,seq,b:emo(x.e)+`<span class="wd" dir="ltr">${'<u></u>'.repeat(seq.length)}</span>`,o:shuffle([...seq,extra]).map(t=>({t})),say:'t:'+x.w,after:['t:'+x.w]});
+ ask({id:'b'+x.w,seq,b:shape(x)+`<span class="wd" dir="ltr">${'<u></u>'.repeat(seq.length)}</span>`,o:shuffle([...seq,extra]).map(t=>({t})),say:snd(x),after:[snd(x)]});
 }
 /* read the word, feed its picture; the wrong pictures are words that look close */
 function readQ(set,pre,near){
  const x=choose(set,y=>pre+y.w),c=shuffle(set.filter(y=>y.w!==x.w)).sort((a,b)=>near(b,x)-near(a,x)).slice(0,2);
- ask({id:pre+x.w,t:x.w,b:`<span>${x.w}</span>`,end:emo(x.e)+`<span>${x.w}</span>`,o:shuffle([x,...c]).map(y=>({t:y.w,h:emo(y.e)})),after:['t:'+x.w]});
+ ask({id:pre+x.w,t:x.w,b:`<span>${x.w}</span>`,end:shape(x)+`<span>${x.w}</span>`,o:shuffle([x,...c]).map(y=>({t:y.w,h:shape(y)})),after:[snd(x)]});
 }
 const nearEn=(a,b)=>[...a.w].filter((c,i)=>c===b.w[i]).length;
 const nearAr=(a,b)=>a.s.filter((c,i)=>c[0]===b.s[i][0]).length;
 /* which mark does the first letter carry? */
 function markQ(){
  const x=choose(AR,y=>'m'+y.w),c=x.s[0][0];
- ask({id:'m'+x.w,t:x.s[0],b:emo(x.e)+`<span class="wd"><u></u>${x.s[1]}${x.s[2]}</span>`,end:emo(x.e)+`<span>${x.w}</span>`,o:shuffle(MARKS).map(m=>({t:c+m})),say:'t:'+x.w,after:['t:'+x.w]});
+ ask({id:'m'+x.w,t:x.s[0],b:shape(x)+`<span class="wd"><u></u>${x.s[1]}${x.s[2]}</span>`,end:shape(x)+`<span>${x.w}</span>`,o:shuffle(MARKS).map(m=>({t:mark(c,m)})),say:snd(x),after:[snd(x)]});
 }
 /* spell it: place each letter with its mark, then see the letters join */
 function buildAr(set,pre){
- const x=choose(set,y=>pre+y.w),i=x.k?1:0,c=x.s[i][0],extra=c+pick([...MARKS,'ْ'].filter(m=>m!==x.s[i][1]));
- ask({id:pre+x.w,seq:x.s,b:emo(x.e)+`<span class="wd">${'<u></u>'.repeat(3)}</span>`,end:emo(x.e)+`<span>${x.w}</span>`,o:shuffle([...x.s,extra]).map(t=>({t})),say:'t:'+x.w,after:['t:'+x.w]});
+ const x=choose(set,y=>pre+y.w),i=x.k?1:0,c=x.s[i][0],extra=mark(c,pick([...MARKS,'ْ'].filter(m=>m!==x.s[i][1])));
+ ask({id:pre+x.w,seq:x.s,b:shape(x)+`<span class="wd">${'<u></u>'.repeat(3)}</span>`,end:shape(x)+`<span>${x.w}</span>`,o:shuffle([...x.s,extra]).map(t=>({t})),say:snd(x),after:[snd(x)]});
 }
 LEVELS.letters={
- ar:[{k:'mark',t:'فتحة وضمة وكسرة',x:'بَ بُ بِ',v:'letters',q:markQ},
-  {k:'spell',t:'اتهجّي الكلمة',x:'قَ+مَ+ر',v:'letters',q:()=>buildAr(AR.filter(x=>!x.k),'s')},
-  {k:'sukun',t:'كلمات بالسكون',x:'قِرْد',v:'letters',q:()=>buildAr(AR.filter(x=>x.k),'k')},
-  {k:'read',t:'اقري واختاري',x:'شَمْس '+emo('☀️'),v:'letters',q:()=>readQ(AR,'r',nearAr)},
+ ar:[{k:'mark',bg:'candy',t:'فتحة وضمة وكسرة',x:'بَ بُ بِ',v:'letters',q:markQ},
+  {k:'spell',bg:'room',t:'اتهجّي الكلمة',x:'قَ+مَ+ر',v:'letters',q:()=>buildAr(AR.filter(x=>!x.k),'s')},
+  {k:'sukun',bg:'sea',t:'كلمات بالسكون',x:'قِرْد',v:'letters',q:()=>buildAr(AR.filter(x=>x.k),'k')},
+  {k:'read',bg:'beach',t:'اقري واختاري',x:'شَمْس '+emo('☀️'),v:'letters',q:()=>readQ(AR,'r',nearAr)},
   {k:'abc',t:'مراجعة الحروف',x:'أ ب ت',v:'letters',q:()=>letterQ()}],
- en:[{k:'short',t:'Short vowels',x:'c<span style="color:var(--rose)">a</span>t',v:'letters',q:()=>vowelQ(EN.short,'v')},
-  {k:'build',t:'Build the word',x:'d+o+g',v:'letters',q:buildEn},
-  {k:'reads',t:'Read and find',x:'sun '+emo('☀️'),v:'letters',q:()=>readQ(EN.short,'r',nearEn)},
-  {k:'long',t:'Long vowels',x:'c<span style="color:var(--rose)">a</span>k<span style="color:var(--rose)">e</span>',v:'letters',q:()=>vowelQ(EN.long,'l')},
-  {k:'readl',t:'Read long words',x:'bike '+emo('🚲'),v:'letters',q:()=>readQ(EN.long,'r',nearEn)},
+ en:[{k:'short',bg:'beach',t:'Short vowels',x:'c<span style="color:var(--rose)">a</span>t',v:'letters',q:()=>vowelQ(EN.short,'v')},
+  {k:'build',bg:'room',t:'Build the word',x:'d+o+g',v:'letters',q:buildEn},
+  {k:'reads',bg:'candy',t:'Read and find',x:'sun '+emo('☀️'),v:'letters',q:()=>readQ(EN.short,'r',nearEn)},
+  {k:'long',bg:'sea',t:'Long vowels',x:'c<span style="color:var(--rose)">a</span>k<span style="color:var(--rose)">e</span>',v:'letters',q:()=>vowelQ(EN.long,'l')},
+  {k:'readl',bg:'snow',t:'Read long words',x:'bike '+emo('🚲'),v:'letters',q:()=>readQ(EN.long,'r',nearEn)},
   {k:'abc',t:'Letters again',x:'A B C',v:'letters',q:()=>letterQ()}]
 };
 
@@ -382,10 +389,10 @@ function sumQ(sign){
  ask({id,t:num(n),b:`<span class="wd" style="gap:10px">${eq('<u></u>')}</span><span style="flex-basis:100%;display:flex;justify-content:center;gap:22px;padding-bottom:8px">${help}</span>`,end:`<span class="wd" style="gap:10px">${eq(`<span style="color:var(--rose)">${num(n)}</span>`)}</span>`,o:near(n,0,30),tray:'wide',after:n<=6?['num-'+n]:n<=10&&st.lang==='en'?['t:'+n]:[]});
 }
 LEVELS.numbers=[
- {k:'up',t:{ar:'عدّي لقدّام',en:'Count up'},x:()=>[7,8,9].map(num).join(' '),v:'letters',q:()=>seqQ(1)},
- {k:'down',t:{ar:'عدّي لورا',en:'Count down'},x:()=>[9,8,7].map(num).join(' '),v:'letters',q:()=>seqQ(-1)},
- {k:'cmp',t:{ar:'أكبر وأصغر',en:'Bigger, smaller'},x:()=>`${num(8)} &gt; ${num(5)}`,ltr:1,v:'letters',q:cmpQ},
- {k:'add',t:{ar:'الجمع',en:'Add'},x:()=>`${num(3)} + ${num(2)}`,v:'letters',q:()=>sumQ(1)},
+ {k:'up',bg:'snow',t:{ar:'عدّي لقدّام',en:'Count up'},x:()=>[7,8,9].map(num).join(' '),v:'letters',q:()=>seqQ(1)},
+ {k:'down',bg:'space',t:{ar:'عدّي لورا',en:'Count down'},x:()=>[9,8,7].map(num).join(' '),v:'letters',q:()=>seqQ(-1)},
+ {k:'cmp',bg:'sea',t:{ar:'أكبر وأصغر',en:'Bigger, smaller'},x:()=>`${num(8)} &gt; ${num(5)}`,ltr:1,v:'letters',q:cmpQ},
+ {k:'add',bg:'candy',t:{ar:'الجمع',en:'Add'},x:()=>`${num(3)} + ${num(2)}`,v:'letters',q:()=>sumQ(1)},
  {k:'sub',t:{ar:'الطرح',en:'Take away'},x:()=>`${num(5)} − ${num(2)}`,v:'letters',q:()=>sumQ(-1)},
  {k:'basket',t:{ar:'السلة',en:'Basket'},x:()=>`<span style="display:inline-block;height:1.2em">${item('basket')}</span>`,q:()=>numberQ()}];
 
