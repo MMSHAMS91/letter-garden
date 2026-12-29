@@ -259,7 +259,10 @@ const GEM='<svg class="gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* feminine text is the master; boys get this version */
 const HE=[['شاطرة','شاطر'],['عليكي','عليك'],['جرّبي','جرّب'],['هاتي','هات'],['حطّي','حطّ'],['بيكي','بيك'],['اقري واختاري','اقرا واختار'],['اتهجّي','اتهجّى'],['عدّي','عدّ'],['العبي','العب'],['فرقعي','فرقع'],['اكتبي','اكتب'],['لاقي','لاقي'],['اختاري','اختار'],['ابني','ابني'],['اسمعي','اسمع']];
-const boy=()=>kid&&kid.g==='m'&&st.lang==='ar';
+const isBoy=()=>!!kid&&kid.g==='m', boy=()=>isBoy()&&st.lang==='ar';
+/* the child's hero: the princess, or the prince once art/prince.webp is in SHEETS (until then, the boy's own animal) */
+const hero=()=>!isBoy()?'princess':SHEETS.includes('prince')?'prince':kid.av==='princess'?'bear':kid.av;
+const dress=()=>{$('princess').innerHTML=pic(hero());$('winP').innerHTML=pic(hero());const c=isBoy()?['#8cc8f5','#3f7fc4']:['#ff9cc2','#e2608f'];document.querySelectorAll('#hr stop').forEach((x,i)=>x.setAttribute('stop-color',c[i]))};
 const he=t=>boy()?HE.reduce((a,[f,m])=>a.split(f).join(m),t):t;
 const T=(ar,en)=>st.lang==='ar'?he(ar):en;
 const fresh=()=>({lang:st.lang||'ar',mute:false,gifts:0,gems:0,know:{},stars:{},house:[]});
@@ -277,8 +280,8 @@ function form(k){
  $('kidN').value=draft.name;$('kidN').placeholder=T('اكتبوا الاسم هنا','Type the name here');$('kidN').setAttribute('aria-label',T('الاسم','Name'));
  const avs=['princess',...WHO];
  $('kidA').innerHTML=avs.map(a=>`<button data-a="${a}" aria-pressed="${a===draft.av}">${pic(a)}</button>`).join('');[...$('kidA').children].forEach(b=>b.onclick=()=>{draft.av=b.dataset.a;fx.pop();pose(b,[4,700],[0]);[...$('kidA').children].forEach(x=>x.setAttribute('aria-pressed',x===b))});
- $('kidG').innerHTML=[['f',T('بنت','Girl')],['m',T('ولد','Boy')]].map(([g,t])=>`<button data-g="${g}" aria-pressed="${g===draft.g}">${t}</button>`).join('');[...$('kidG').children].forEach(b=>b.onclick=()=>{draft.g=b.dataset.g;[...$('kidG').children].forEach(x=>x.setAttribute('aria-pressed',x===b))});
- $('kidOk').textContent=T('يلا نلعب','Let’s play');$('kidX').hidden=!k;$('kidX').textContent=T('امسح الحساب','Delete account');$('kidX').dataset.sure='';
+ $('kidG').innerHTML=[['f',T('بنت','Girl')],['m',T('ولد','Boy')]].map(([g,t])=>`<button data-g="${g}" aria-pressed="${g===draft.g}">${t}</button>`).join('');[...$('kidG').children].forEach(b=>b.onclick=()=>{draft.g=b.dataset.g;const c=$('kidA').firstChild;c.hidden=draft.g==='m';if(c.hidden&&draft.av==='princess')$('kidA').children[7].click();[...$('kidG').children].forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $('kidA').firstChild.hidden=draft.g==='m';$('kidOk').textContent=T('يلا نلعب','Let’s play');$('kidX').hidden=!k;$('kidX').textContent=T('امسح الحساب','Delete account');$('kidX').dataset.sure='';
  $('kidOk').onclick=()=>{const n=$('kidN').value.trim().replace(/\s+/g,' ').slice(0,14);if(!n){$('kidN').focus();$('kidN').classList.remove('giggle');void $('kidN').offsetWidth;$('kidN').classList.add('giggle');return}
   if(k){Object.assign(k,{name:n,av:draft.av,g:draft.g});save();return enter(k)}
   const c={id:Date.now().toString(36),name:n,av:draft.av,g:draft.g,st:box.old?{...fresh(),...box.old,gems:(box.old.gifts||0)*8}:fresh()};delete box.old;box.kids.push(c);enter(c)};
@@ -295,9 +298,9 @@ const pips=()=>{$('pips').innerHTML=mode?Array.from({length:total},(_,i)=>`<i cl
 function muteIcon(){$('mute').innerHTML=`<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="#4b1d52" stroke-width="2.8"/><circle cx="6.5" cy="18" r="3.5" fill="#4b1d52"/><circle cx="17.5" cy="16" r="3.5" fill="#4b1d52"/>${st.mute?'<path d="M3 3 21 21" stroke="#f0568f" stroke-width="3.6" stroke-linecap="round"/>':''}</svg>`;$('mute').setAttribute('aria-pressed',!st.mute)}
 function home(){
  lv=null;L=D[st.lang];warm();document.documentElement.lang=st.lang;document.documentElement.dir=L.dir;show(null);pips();
- $('title').textContent=T(`أهلًا يا ${kid.name}`,`Hello, ${kid.name}!`);$('avB').innerHTML=pic(kid.av);$('avB').setAttribute('aria-label',T('الحسابات','Accounts'));$('avB').onclick=()=>{fx.pop();kids()};$('trip').textContent=T('رحلة النهارده','Today’s trip');$('trip').onclick=()=>start('letters',TRIP);gemBox(1);document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===st.lang));
+ $('title').textContent=T(`أهلًا يا ${kid.name}`,`Hello, ${kid.name}!`);dress();$('avB').innerHTML=pic(kid.av);$('avB').setAttribute('aria-label',T('الحسابات','Accounts'));$('avB').onclick=()=>{fx.pop();kids()};$('trip').textContent=T('رحلة النهارده','Today’s trip');$('trip').onclick=()=>start('letters',TRIP);gemBox(1);document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===st.lang));
  for(const i in L.ui)$(i).setAttribute('aria-label',L.ui[i]);
- $('modes').innerHTML=[pic(L.letters[0].art),`<span dir="ltr">${st.lang==='ar'?'٣٢١':'123'}</span>`,`<svg viewBox="0 0 120 100"><path d="M20 78q22-60 44-26t38-30" fill="none" stroke="#ead7e6" stroke-width="15" stroke-linecap="round"/>${flower('#f0568f',20,76,1.1,0)}${flower('#b48be0',44,40,1.1,0)}${flower('#ff8c2e',74,58,1.1,0)}</svg>`,`<svg viewBox="0 30 320 256">${HDEF}${HOUSE.slice(0,9).map(h=>h[4]).join('')}</svg>`].map((p,i)=>`<button id="m${i}"><div class="pic">${p}</div>${i>2?T('بيت الأميرة','My castle'):L.modes[i]}</button>`).join('');
+ $('modes').innerHTML=[pic(L.letters[0].art),`<span dir="ltr">${st.lang==='ar'?'٣٢١':'123'}</span>`,`<svg viewBox="0 0 120 100"><path d="M20 78q22-60 44-26t38-30" fill="none" stroke="#ead7e6" stroke-width="15" stroke-linecap="round"/>${flower('#f0568f',20,76,1.1,0)}${flower('#b48be0',44,40,1.1,0)}${flower('#ff8c2e',74,58,1.1,0)}</svg>`,`<svg viewBox="0 30 320 256">${HDEF}${HOUSE.slice(0,9).map(h=>h[4]).join('')}</svg>`].map((p,i)=>`<button id="m${i}"><div class="pic">${p}</div>${i>2?T(isBoy()?'قصر الأمير':'بيت الأميرة','My castle'):L.modes[i]}</button>`).join('');
  ['letters','numbers','trace'].forEach((m,i)=>$('m'+i).onclick=()=>levels(m));$('m3').onclick=()=>{fx.pop();palace()};muteIcon();
 }
 const LEVELS={}; /* filled below: LEVELS.letters.ar, LEVELS.letters.en, LEVELS.numbers */
@@ -396,7 +399,7 @@ function vowelQ(set,pre){
  const o=shuffle([x.v,...shuffle(all.filter(v=>v!==x.v)).slice(0,2)]);
  const cells=[...x.w].map((c,i)=>{const hit=team?(i===at0||i===at0+1):x.v==='ee'?c==='e':long?(i===x.w.length-3||i===x.w.length-1):i===1;return[c,hit]});
  const word=f=>`<span class="wd" dir="ltr">${cells.map(([c,h])=>h?f(c):c).join('')}</span>`;
- ask({id:pre+x.w,t:x.v,b:shape(x)+word(()=>'<u></u>'),end:shape(x)+word(c=>`<u class="ok">${c}</u>`),o:o.map(t=>({t})),tray:long?'wide':'',who:long?'princess':0,say:snd(x),after:[snd(x)],w:''});
+ ask({id:pre+x.w,t:x.v,b:shape(x)+word(()=>'<u></u>'),end:shape(x)+word(c=>`<u class="ok">${c}</u>`),o:o.map(t=>({t})),tray:long?'wide':'',who:long?hero():0,say:snd(x),after:[snd(x)],w:''});
 }
 /* build the word from its letters */
 function buildEn(){
@@ -638,7 +641,7 @@ function palace(){
  const W=innerWidth,H=innerHeight,u=Math.min(W,H*.62),hw=Math.min(W*.74,H*.46),foot=H*(W>H?.68:.62);
  let o=`<div id="hs" style="width:${hw}px;height:${hw*300/320}px;left:${(W-hw)/2}px;top:${foot-hw*.875}px"><svg viewBox="0 0 320 300">${HDEF}${HOUSE.map(h=>own(h[0])?`<g data-h="${h[0]}">${h[4]}</g>`:'').join('')}</svg><svg class="plan" viewBox="0 0 320 300">${HDEF}${HOUSE.filter(h=>!own(h[0])).map(h=>`<g>${h[4]}</g>`).join('')}</svg></div>`;
  for(const [k,,,,h,x,y,s,f] of GARDEN)if(own(k)){const z=u*s/100;o+=`<button class="gd${f?' flap':''}" data-g="${k}" style="width:${z}px;height:${z*1.15}px;left:${W*x/100-z/2}px;top:${H*(W>H?y+4:y)/100-z*1.1}px;z-index:${y}">${h}</button>`}
- o+=`<button class="gd" data-g="princess" style="width:${u*.3}px;height:${u*.3}px;left:${W*.66-u*.15}px;top:${foot-u*.24}px;z-index:66">${pic('princess')}</button>`;
+ o+=`<button class="gd" data-g="princess" style="width:${u*.3}px;height:${u*.3}px;left:${W*.66-u*.15}px;top:${foot-u*.24}px;z-index:66">${pic(hero())}</button>`;
  $('yard').innerHTML=o;
  $('yard').querySelectorAll('.gd').forEach(b=>b.onclick=()=>{fx.pop();b.classList.remove('giggle');void b.offsetWidth;b.classList.add('giggle');pose(b,[4,1200],[0])});
  const next=[HOUSE.find(h=>!own(h[0])),...GARDEN.filter(g=>!own(g[0])).slice(0,3)].filter(Boolean);
@@ -709,7 +712,7 @@ $('pad').addEventListener('pointerup',()=>tr&&(tr.down=false));$('pad').addEvent
 $('pad').addEventListener('keydown',e=>{if(e.key!==' '&&e.key!=='Enter')return;e.preventDefault();if(busy||!tr)return;if(tr.s<tr.pts.length){for(let i=0;i<3;i++)if(advance())break}else if(tr.d<q.d.length){bloom(...q.d[tr.d],1.35,'#f0568f');tr.d++;finish()}guide()});
 
 /* ---------- wiring ---------- */
-$('princess').innerHTML=pic('princess');$('winP').innerHTML=pic('princess');let wave=0;
+let wave=0;
 $('princess').onclick=()=>{pose($('princess'),[[2,4,5,3][wave++%4],1500],[0]);fx.good();party(...mid($('princess')),14);say('hello')};
 document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>{st.lang=b.dataset.l;save();fx.pop();home();pose($('princess'),[2,1800],[0]);say('hello')});
 $('back').onclick=()=>{hush();if(mode==='kids'&&!$('kidF').hidden&&box.kids.length)return kids();if(lv&&lv!==TRIP)levels(mode);else{fx.pop();home()}};$('toHouse').onclick=()=>{fx.pop();palace()};
