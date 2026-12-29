@@ -55,6 +55,14 @@ h1{margin:0;font-size:clamp(38px,11vw,60px);line-height:1.05;text-align:center}
 .spr{display:block;width:100%;height:100%;background-size:600% 100%;background-repeat:no-repeat}#modes .pic .spr{height:clamp(76px,14vh,120px);width:auto;aspect-ratio:1}#winP{width:min(60vw,34vh,300px);aspect-ratio:1}
 .bubble{position:relative;background:var(--milk);border-radius:34px;padding:8px 26px;min-height:104px;display:flex;align-items:center;justify-content:center;gap:16px;font-size:74px;line-height:1.1;box-shadow:0 6px 0 #d98fb0}
 .bubble::after{content:"";position:absolute;bottom:-20px;left:50%;border:14px solid transparent;border-top-color:var(--milk);border-bottom:0;margin-left:-14px;filter:drop-shadow(0 6px 0 #d98fb0)}
+#levels{gap:18px;overflow-y:auto;touch-action:pan-y}#lvT{font-size:clamp(30px,8vw,44px)}#lvs{width:min(100%,560px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-block:auto;padding-bottom:12px}
+#lvs button{background:var(--milk);border-radius:26px;padding:10px 8px 8px;box-shadow:0 6px 0 #0003;display:grid;justify-items:center;gap:2px;font-size:clamp(16px,4.4vw,20px);touch-action:manipulation}
+#lvs b{font-size:clamp(26px,8vw,40px);line-height:1.5;white-space:nowrap}#lvs i{font-style:normal;letter-spacing:3px;color:#e0cfdf;line-height:1.1}#lvs i em{font-style:normal;color:#f2b705}
+.emo{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;line-height:1.15;font-weight:400}
+.bubble.q{flex:none;flex-wrap:wrap;gap:4px 14px;max-width:100%;font-size:clamp(40px,12.5vw,62px);line-height:1.5;padding:4px 20px}.bubble.q .emo{font-size:clamp(50px,15vw,76px)}
+.wd{display:inline-flex;gap:4px;align-items:center}.wd u{text-decoration:none;min-width:.95em;height:1.25em;line-height:1.2;border:4px dashed #d9a9c4;border-radius:14px;display:inline-grid;place-items:center;color:#d9a9c4}.wd u.ok{border:0;min-width:0;color:var(--rose)}
+.grp{display:flex;flex-wrap:wrap;justify-content:center;width:calc(var(--c)*30px);line-height:0}.grp span{width:30px;height:30px;padding:1px}.grp.sm{width:calc(var(--c)*20px)}.grp.sm span{width:20px;height:20px}.bubble.q:has(.sm)+.animal{width:min(40vw,22vh,220px);margin-top:14px}.grp .out{opacity:.22;filter:grayscale(1)}
+#tray.many{flex-wrap:wrap}#tray.many .cookie{width:min(20vw,100px);font-size:min(9.5vw,46px)}#tray.wide .cookie{font-size:min(9vw,44px)}#tray .cookie .emo{font-size:min(14vw,66px)}
 .bubble .mini{width:70px;height:70px}
 .animal{width:min(56vw,34vh,300px);aspect-ratio:1;margin-top:22px;animation:breathe 3s ease-in-out infinite;transform-origin:50% 100%}
 .word{min-height:52px;font-size:34px;text-align:center;margin-top:4px}
@@ -97,6 +105,7 @@ h1{margin:0;font-size:clamp(38px,11vw,60px);line-height:1.05;text-align:center}
 @media(min-height:640px){#letters{padding-top:calc(78px + (100vh - 640px)*.36)}}
 @media(orientation:landscape) and (max-height:560px){
  .view{padding:64px 16px 10px}#home{padding-top:10px}h1{font-size:34px}#lang{margin-top:2px}#princess{display:none}
+ #levels{padding-top:70px;gap:6px}#lvs{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#lvs b{font-size:26px}.bubble.q{font-size:34px}.bubble.q .emo{font-size:44px}#tray.many .cookie{width:min(10vw,24vh);font-size:26px}
  #letters,#numbers{display:grid;grid-template:minmax(0,1fr) minmax(0,1fr)/1fr 1fr;align-items:center;justify-items:center;column-gap:16px}
  #letters .animal{grid-area:1/2/3/3;width:min(62vh,40vw);margin:0}#letters .word{position:absolute;top:70px;inset-inline-end:5%}#tray{margin:0;padding:0}.cookie{width:min(13vw,28vh);font-size:min(7vw,13vh)}.bubble{min-height:80px;font-size:56px}.bubble::after{display:none}
  #field{grid-area:1/1/3/2;margin:0}.fruit{height:26vh}#numTop .animal{width:26vh}#bk{display:flex;align-items:center;gap:14px;margin:0}#basket{height:44vh}#ok{height:56px;width:80px;margin:0;padding:10px}#modes .pic{height:64px}#modes .pic svg,#modes .pic .spr{height:62px}#win{gap:4px}#win .gift{width:70px;height:70px}
@@ -120,6 +129,7 @@ h1{margin:0;font-size:clamp(38px,11vw,60px);line-height:1.05;text-align:center}
     <button id="princess"></button>
     <div id="modes"></div>
   </main>
+  <main class="view" id="levels" hidden><h1 id="lvT"></h1><div id="lvs"></div></main>
   <main class="view" id="letters" hidden><button class="bubble" id="lb"></button><div class="animal" id="la"></div><div class="word" id="lw"></div><div id="tray"></div></main>
   <main class="view" id="numbers" hidden><div id="numTop"><div class="animal" id="na"></div><button class="bubble" id="nb"></button></div><div id="field"></div>
     <div id="bk"><div id="basket"><div id="in"></div><div id="cnt"></div></div>
@@ -148,7 +158,7 @@ const gift=i=>{const n=GIFTS[i%5],t=TINT[(i/5|0)%4];return`<img class="im" src="
 
 /* ---------- content: add letters, digits or languages here ---------- */
 const D={
- ar:{dir:'rtl',code:'ar',title:'حديقة الحروف',modes:['الحروف','الأرقام','الكتابة'],
+ ar:{dir:'rtl',code:'ar',title:'حديقة الحروف',modes:['القراية','الأرقام','الكتابة'],
   yes:['شاطرة!','برافو عليكي!','الله عليكي!'],no:'جرّبي تاني',eat:l=>`${l.fem?'عاوزة تاكل':'عاوز ياكل'} حرف ${l.name}`,find:l=>`${l.word} ${l.fem?'بتبدأ':'بيبدأ'} بحرف إيه؟`,miss:l=>`ده حرف ${l.name}`,
   num:['١','٢','٣','٤','٥','٦','٧','٨'],numName:['واحد','اتنين','تلاتة','أربعة','خمسة','ستة','سبعة','تمانية'],
   want:(n,f)=>n===1?`هاتي ${f[0]} واحدة`:n===2?`هاتي ${f[1]}`:`هاتي ${D.ar.numName[n-1].replace(/ة$/,'')} ${f[2]}`,
@@ -161,7 +171,7 @@ const D={
    {ch:'ث',name:'الثاء',word:'ثعلب',art:'fox',p:['M250 150Q262 240 150 240Q38 240 50 150'],d:[[178,104],[122,104],[150,58]]},
    {ch:'ج',name:'الجيم',word:'جمل',art:'camel',p:['M80 82Q140 52 222 84Q92 104 88 184Q92 268 222 242'],d:[[166,172]]}],
   digits:['M140 50Q156 100 156 256','M208 56Q204 112 164 108Q126 104 114 50Q138 130 142 256','M228 52Q228 102 194 102Q166 100 166 62Q162 102 130 102Q104 98 92 50Q116 130 120 256','M200 56Q108 62 114 104Q120 140 184 144Q92 150 98 202Q108 254 210 236','M150 62Q66 150 84 202Q100 248 150 248Q200 248 216 202Q234 150 150 62'].map(p=>[p])},
- en:{dir:'ltr',code:'en',title:'Letter Garden',modes:['Letters','Numbers','Writing'],
+ en:{dir:'ltr',code:'en',title:'Letter Garden',modes:['Reading','Numbers','Writing'],
   yes:['Well done!','Bravo!','You did it!'],no:'Try again',eat:l=>`I want the letter ${l.name}`,find:l=>`${l.word}. Which letter is first?`,miss:l=>`That is ${l.name}`,
   num:['1','2','3','4','5','6','7','8'],numName:['one','two','three','four','five','six','seven','eight'],
   want:(n,f)=>`I want ${D.en.numName[n-1]} ${f[n===1?0:1]}`,fruit:{carrot:['carrot','carrots'],berry:['strawberry','strawberries'],apple:['apple','apples']},
@@ -175,26 +185,26 @@ const D={
   digits:[['M112 98L156 50V254'],['M88 104Q96 48 150 48Q216 54 206 116Q190 168 88 252H218'],['M92 76Q128 38 178 54Q222 90 182 130Q166 142 138 144Q218 144 214 202Q190 268 88 230'],['M160 48L82 184H226','M186 116V256'],['M204 52H110L102 138Q202 106 210 186Q196 268 90 232']]}
 };
 /* what each voice clip says: v/<language>/<key>.mp3. The text is read by the device if a clip is missing. */
-const line=key=>{const [a,b,c]=key.split('-'),l=L.letters[b];return a==='eat'?L.eat(l):a==='find'?L.find(l):a==='miss'?L.miss(l):a==='word'?`${l.name}. ${l.word}`:a==='yes'?L.yes[b]:a==='num'?L.numName[b-1]:a==='want'?L.want(+c,L.fruit[b]):L[a]};
+const line=key=>{if(key[1]===':')return key.slice(2);const [a,b,c]=key.split('-'),l=L.letters[b];return a==='eat'?L.eat(l):a==='find'?L.find(l):a==='miss'?L.miss(l):a==='word'?`${l.name}. ${l.word}`:a==='yes'?L.yes[b]:a==='num'?L.numName[b-1]:a==='want'?L.want(+c,L.fruit[b]):L[a]};
 
 /* ---------- state ---------- */
-let st={lang:'ar',mute:false,gifts:0,know:{}};
+let st={lang:'ar',mute:false,gifts:0,know:{},stars:{}};
 try{st={...st,...JSON.parse(localStorage.getItem('letter-garden')||'{}')}}catch(e){}
 const save=()=>{try{localStorage.setItem('letter-garden',JSON.stringify(st))}catch(e){}};
-let L=D[st.lang], mode=null, round=0, busy=false, q=null, misses=0, last=null, sayNow=[], tok=0;
+let L=D[st.lang], lv=null, mode=null, round=0, busy=false, q=null, misses=0, last=null, sayNow=[], tok=0;
 const ROUNDS=5, k=id=>st.lang+id, know=id=>st.know[k(id)]||0;
 const learn=(id,d)=>{st.know[k(id)]=Math.max(0,Math.min(9,know(id)+d));save()};
 const later=(f,ms)=>{const t=tok;setTimeout(()=>t===tok&&f(),ms)};
-const state=()=>{window.gameState={outcome:$('win').hidden?'playing':'won',level:round+1,mode:mode||'home',language:st.lang,target:q&&(q.ch||q.n)||null,misses,gifts:st.gifts}};
+const state=()=>{window.gameState={outcome:$('win').hidden?'playing':'won',level:round+1,mode:mode||'home',language:st.lang,target:q&&(q.t||q.ch||q.n)||null,task:lv&&lv.k||null,misses,gifts:st.gifts}};
 
 /* ---------- sound ---------- */
 let ac;
 const tone=(f,t=0,d=.16,type='sine',v=.18)=>{if(st.mute)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,s);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.015);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d+.02)}catch(e){}};
 const fx={pop:()=>tone(620,0,.1),good:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.25,'triangle')),oops:()=>[420,360].forEach((f,i)=>tone(f,i*.12,.16,'triangle',.12)),win:()=>[523,659,784,659,784,1047,1319].forEach((f,i)=>tone(f,i*.13,.35,'triangle'))};
 const vox=new Audio();let queue=[];
-const speak=t=>{try{const sy=window.speechSynthesis;if(!sy)return;const v=sy.getVoices().find(v=>v.lang.toLowerCase().startsWith(L.code));if(!v&&sy.getVoices().length)return;const u=new SpeechSynthesisUtterance(t);u.lang=st.lang==='ar'?'ar-EG':'en-US';if(v)u.voice=v;u.rate=.85;sy.speak(u)}catch(e){}};
-const hush=()=>{queue=[];vox.pause();try{speechSynthesis.cancel()}catch(e){}};
-const nextClip=()=>{const key=queue.shift();if(!key)return;const fail=()=>{if(vox.dataset.k!==key)return;vox.dataset.k='';speak(line(key));nextClip()};vox.dataset.k=key;vox.onerror=fail;vox.src=`v/${st.lang}/${key}.mp3`;const p=vox.play();if(p)p.catch(e=>{if(e.name==='NotSupportedError')fail()})};
+const speak=(t,then)=>{const go=()=>then&&then();try{const sy=window.speechSynthesis;if(!sy)return go();const v=sy.getVoices().find(v=>v.lang.toLowerCase().startsWith(L.code));if(!v&&(sy.getVoices().length||st.lang==='ar'))return go();const u=new SpeechSynthesisUtterance(t);u.lang=st.lang==='ar'?'ar-EG':'en-US';if(v)u.voice=v;u.rate=.8;const id=++said;u.onend=()=>id===said&&go();sy.speak(u)}catch(e){go()}};let said=0;
+const hush=()=>{queue=[];said++;vox.pause();try{speechSynthesis.cancel()}catch(e){}};
+const nextClip=()=>{const key=queue.shift();if(!key)return;if(key[1]===':'){vox.dataset.k='';return speak(key.slice(2),nextClip)}const fail=()=>{if(vox.dataset.k!==key)return;vox.dataset.k='';speak(line(key));nextClip()};vox.dataset.k=key;vox.onerror=fail;vox.src=`v/${st.lang}/${key}.mp3`;const p=vox.play();if(p)p.catch(e=>{if(e.name==='NotSupportedError')fail()})};
 vox.onended=nextClip;
 const say=(keys,keep)=>{keys=[].concat(keys);if(keep)sayNow=keys;$('live').textContent=keys.map(line).join('. ');if(st.mute)return;hush();queue=[...keys];nextClip()};
 const yes=()=>'yes-'+(Math.random()*3|0), at=l=>L.letters.indexOf(l);
@@ -214,20 +224,27 @@ function scene(){
 }
 
 /* ---------- shell ---------- */
-const show=m=>{tok++;mode=m;busy=false;q=null;for(const v of ['home','letters','numbers','trace'])$(v).hidden=v!==(m||'home');$('win').hidden=true;$('back').hidden=$('say').hidden=!m;scene();state()};
+const show=(m,view=m||'home')=>{tok++;mode=m;busy=false;q=null;for(const v of ['home','levels','letters','numbers','trace'])$(v).hidden=v!==view;$('win').hidden=true;$('back').hidden=!m;$('say').hidden=!m||view==='levels';scene();state()};
 const pips=()=>{$('pips').innerHTML=mode?Array.from({length:ROUNDS},(_,i)=>`<i class="${i<round?'on':''}"></i>`).join(''):''};
 function muteIcon(){$('mute').innerHTML=`<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="#4b1d52" stroke-width="2.8"/><circle cx="6.5" cy="18" r="3.5" fill="#4b1d52"/><circle cx="17.5" cy="16" r="3.5" fill="#4b1d52"/>${st.mute?'<path d="M3 3 21 21" stroke="#f0568f" stroke-width="3.6" stroke-linecap="round"/>':''}</svg>`;$('mute').setAttribute('aria-pressed',!st.mute)}
 function home(){
- L=D[st.lang];warm();document.documentElement.lang=st.lang;document.documentElement.dir=L.dir;show(null);pips();
+ lv=null;L=D[st.lang];warm();document.documentElement.lang=st.lang;document.documentElement.dir=L.dir;show(null);pips();
  $('title').textContent=L.title;document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===st.lang));
  for(const i in L.ui)$(i).setAttribute('aria-label',L.ui[i]);
  $('modes').innerHTML=[pic(L.letters[0].art),`<span dir="ltr">${st.lang==='ar'?'٣٢١':'123'}</span>`,`<svg viewBox="0 0 120 100"><path d="M20 78q22-60 44-26t38-30" fill="none" stroke="#ead7e6" stroke-width="15" stroke-linecap="round"/>${flower('#f0568f',20,76,1.1,0)}${flower('#b48be0',44,40,1.1,0)}${flower('#ff8c2e',74,58,1.1,0)}</svg>`].map((p,i)=>`<button id="m${i}"><div class="pic">${p}</div>${L.modes[i]}</button>`).join('');
- ['letters','numbers','trace'].forEach((m,i)=>$('m'+i).onclick=()=>start(m));muteIcon();
+ ['letters','numbers','trace'].forEach((m,i)=>$('m'+i).onclick=()=>m==='trace'?start(m):levels(m));muteIcon();
 }
-function start(m){fx.pop();round=0;last=null;show(m);next()}
-function next(){busy=false;misses=0;pips();if(round>=ROUNDS)return win();({letters:letterQ,numbers:numberQ,trace:traceQ})[mode]();state()}
+const LEVELS={}; /* filled below: LEVELS.letters.ar, LEVELS.letters.en, LEVELS.numbers */
+const list=m=>m==='numbers'?LEVELS.numbers:LEVELS[m][st.lang];
+function levels(m){
+ fx.pop();lv=null;round=0;show(m,'levels');$('pips').innerHTML='';$('lvT').textContent=L.modes[m==='numbers'?1:0];
+ $('lvs').innerHTML=list(m).map(l=>{const n=Math.min(3,st.stars[st.lang+l.k]||0);return`<button data-k="${l.k}"><b dir="${l.ltr?'ltr':L.dir}">${typeof l.x==='function'?l.x():l.x}</b>${l.t[st.lang]||l.t}<i aria-label="${n}/3">${[0,1,2].map(i=>i<n?'<em>★</em>':'★').join('')}</i></button>`}).join('');
+ [...$('lvs').children].forEach((b,i)=>b.onclick=()=>start(m,list(m)[i]));
+}
+function start(m,l=null){fx.pop();lv=l;round=0;last=null;show(m,l&&l.v||m);next()}
+function next(){busy=false;misses=0;pips();if(round>=ROUNDS)return win();(lv?lv.q:traceQ)();state()}
 function done(){busy=true;round++;pips();fx.good();state()}
-function win(){st.gifts++;save();fx.win();$('win').hidden=false;pose($('winP'),[4,900],[5,1100],[4,900],[5]);$('gift').innerHTML=gift(st.gifts-1);$('winT').textContent=L.win;$('again').textContent=L.again;$('toHome').textContent=L.home;say([yes(),'win']);party(innerWidth/2,innerHeight*.35,46);$('again').focus({preventScroll:true});state()}
+function win(){st.gifts++;if(lv){const k=st.lang+lv.k;st.stars[k]=(st.stars[k]||0)+1}save();fx.win();$('win').hidden=false;pose($('winP'),[4,900],[5,1100],[4,900],[5]);$('gift').innerHTML=gift(st.gifts-1);$('winT').textContent=L.win;$('again').textContent=L.again;$('toHome').textContent=L.home;say([yes(),'win']);party(innerWidth/2,innerHeight*.35,46);$('again').focus({preventScroll:true});state()}
 function party(x,y,n=22){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<n;i++){const b=document.createElement('i');b.className='bit';b.style.cssText=`left:${x}px;top:${y}px;background:${pick(['#ffd044','#f0568f','#b48be0','#7ec8f2','#fff'])}`;$('app').append(b);const a=Math.random()*6.28,r=60+Math.random()*170;b.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r+90}px) scale(.4)`,opacity:0}],{duration:900+Math.random()*600,easing:'cubic-bezier(.1,.7,.4,1)'}).onfinish=()=>b.remove()}}
 const mood=(el,c)=>{el.classList.remove('yum','giggle');void el.offsetWidth;el.classList.add(c);setTimeout(()=>el.classList.remove(c),1500)};
 const mid=el=>{const r=el.getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]};
@@ -246,7 +263,7 @@ function draggable(el,target,act){let sx,sy,on=false,moved=false,used=false;
 /* ---------- letters: feed the animal ---------- */
 function letterQ(){
  q=choose(L.letters,l=>l.ch);const hard=know(q.ch)>=2;/* once she can match it, only the picture asks */
- $('la').innerHTML=pic(q.art);
+ $('la').innerHTML=pic(q.art);$('lb').className='bubble';$('lb').dir='';$('tray').className='';
  $('lb').innerHTML=hard?`<span class="mini">${pic(q.art)}</span><span>${st.lang==='ar'?'؟':'?'}</span>`:`<span>${q.ch}</span>`;$('lw').textContent='';
  const t=(hard?'find-':'eat-')+at(q);$('lb').setAttribute('aria-label',line(t));say(t,1);
  const opts=shuffle([q,...shuffle(L.letters.filter(l=>l!==q)).slice(0,2)]);
@@ -258,6 +275,118 @@ function feed(o,b){
  if(o===q){done();learn(q.ch,misses?0:1);b.classList.add('gone');mood($('la'),'yum');pose($('la'),[2,220],[3,1150],[4,1200],[0]);party(...mid($('la')));$('lb').innerHTML=`<span>${q.ch}</span>`;$('lw').textContent=q.word;later(()=>say(['word-'+at(q),yes()]),350);later(next,3600)}
  else{misses++;learn(q.ch,-1);fx.oops();mood($('la'),'giggle');pose($('la'),[5,1500],[0]);say(['miss-'+at(o),'no']);if(misses>=2)[...$('tray').children].find(x=>x.dataset.c===q.ch).classList.add('hint');state()}
 }
+
+/* ---------- one engine for every reading and maths level ----------
+   ask({t, b, o:[{h,t}], seq, w, say, end, who, dir, tray})
+   t: right answer, b: bubble html, o: cookies, seq: tiles to place in order (word building), end: bubble after the answer */
+const WHO=['rabbit','duck','croc','fox','camel','ant','bear','cat','elephant'];
+const emo=e=>`<span class="emo">${e}</span>`;
+function ask(o){
+ q=o;q.step=0;if(o.seq)q.t=o.seq[0];
+ $('la').innerHTML=pic(o.who||pick(WHO));$('lw').textContent='';$('lb').className='bubble q';$('lb').dir=o.dir||L.dir;$('lb').innerHTML=o.b;$('lb').setAttribute('aria-label',o.label||$('lb').textContent);
+ $('tray').className=o.o.length>3?'many':o.tray||'';$('tray').dir=o.dir||L.dir;
+ $('tray').innerHTML=o.o.map(c=>`<button class="cookie" data-c="${c.t.replace(/"/g,'')}">${c.h||c.t}</button>`).join('');
+ [...$('tray').children].forEach((b,i)=>draggable(b,()=>$('la'),()=>give(o.o[i],b)));
+ if(o.say)say(o.say,1);else sayNow=[];
+}
+function give(c,b){
+ if(busy||b.classList.contains('gone'))return;
+ if(c.t!==q.t){misses++;q.bad=1;learn(q.id,-1);fx.oops();mood($('la'),'giggle');pose($('la'),[5,1500],[0]);say(c.say?[c.say,'no']:['no']);
+  if(misses>=2)[...$('tray').children].find((x,i)=>q.o[i].t===q.t&&!x.classList.contains('gone')).classList.add('hint');return state()}
+ b.classList.add('gone');
+ if(q.seq){const u=$('lb').querySelectorAll('u')[q.step];u.textContent=c.t;u.className='ok';q.step++;[...$('tray').children].forEach(x=>x.classList.remove('hint'));
+  if(q.step<q.seq.length){misses=0;q.t=q.seq[q.step];fx.pop();pose($('la'),[2,250],[0]);if(c.say)say(c.say);return state()}}
+ done();learn(q.id,q.bad?0:1);mood($('la'),'yum');pose($('la'),[2,220],[3,900],[4,1300],[0]);party(...mid($('la')));
+ later(()=>{if(q.end)$('lb').innerHTML=q.end;if(q.w)$('lw').textContent=q.w},q.seq?500:0);
+ later(()=>say([...(q.after||[]),yes()]),450);later(next,q.slow||3400);
+}
+
+/* ---------- words ---------- */
+const EN={ /* short vowels, then long ones; picture beside each word */
+ short:'cat🐱 bat🦇 hat🎩 bag👜 map🗺️ van🚐 hen🐔 bed🛏️ pen🖊️ ten🔟 web🕸️ leg🦵 pig🐷 pin📌 lip👄 six6️⃣ dog🐶 fox🦊 box📦 pot🍲 sun☀️ bus🚌 bug🐞 cup☕ nut🥜',
+ long:'cake🎂 snake🐍 grape🍇 bike🚲 kite🪁 five5️⃣ nine9️⃣ dice🎲 rose🌹 bone🦴 nose👃 cone🍦 cube🧊 bee🐝 tree🌳 sheep🐑 feet🦶'};
+for(const k in EN)EN[k]=EN[k].split(' ').map(x=>{const w=x.match(/^[a-z]+/)[0];return{w,e:x.slice(w.length)}});
+EN.long.forEach(x=>{x.v=x.w.includes('ee')?'ee':x.w[x.w.length-3]+'_e'});EN.short.forEach(x=>{x.v=x.w[1]});
+/* fully vowelled, three letters, no long vowels, no shadda: [letters with their marks, picture] */
+const AR='قَ مَ ر🌙|جَ مَ ل🐪|أَ سَ د🦁|وَ لَ د👦|سَ مَ ك🐟|قَ لَ م🖊️|عَ لَ م🚩|جَ بَ ل⛰️|مَ طَ ر🌧️|كُ تُ ب📚|أُ ذُ ن👂|عِ نَ ب🍇|كَ لْ ب🐕|قِ رْ د🐒|بِ نْ ت👧|شَ مْ س☀️|قَ لْ ب❤️|بَ حْ ر🌊|خُ بْ ز🍞|وَ رْ د🌹|نَ جْ م⭐|نَ حْ ل🐝|نَ مْ ل🐜|رِ جْ ل🦵|قُ فْ ل🔒|بُ رْ ج🗼|مِ لْ ح🧂|أَ نْ ف👃|ثَ لْ ج❄️|كَ عْ ك🍪'
+ .split('|').map(x=>{const [a,b,c]=x.split(' '),l=[...c][0];return{s:[a,b,l],w:a+b+l,e:c.slice(l.length),k:b[1]==='ْ'}});
+const MARKS=['َ','ُ','ِ'];
+const others=(a,x,n,f=y=>y)=>shuffle([...new Set(a.filter(y=>f(y)!==f(x)).map(f))]).slice(0,n);
+const by=x=>x.w;
+
+/* pick the missing vowel */
+function vowelQ(set,pre){
+ const x=choose(set,y=>pre+y.w),long=x.v.length>1,all=long?['a_e','i_e','o_e','ee']:['a','e','i','o','u'];
+ const o=shuffle([x.v,...shuffle(all.filter(v=>v!==x.v)).slice(0,2)]);
+ const cells=[...x.w].map((c,i)=>{const hit=x.v==='ee'?c==='e':long?(i===x.w.length-3||i===x.w.length-1):i===1;return[c,hit]});
+ const word=f=>`<span class="wd" dir="ltr">${cells.map(([c,h])=>h?f(c):c).join('')}</span>`;
+ ask({id:pre+x.w,t:x.v,b:emo(x.e)+word(()=>'<u></u>'),end:emo(x.e)+word(c=>`<u class="ok">${c}</u>`),o:o.map(t=>({t})),tray:long?'wide':'',who:long?'princess':0,say:'t:'+x.w,after:['t:'+x.w],w:''});
+}
+/* build the word from its letters */
+function buildEn(){
+ const x=choose(EN.short,y=>'b'+y.w),seq=[...x.w],extra=pick(['a','e','i','o','u'].filter(v=>v!==x.v));
+ ask({id:'b'+x.w,seq,b:emo(x.e)+`<span class="wd" dir="ltr">${'<u></u>'.repeat(seq.length)}</span>`,o:shuffle([...seq,extra]).map(t=>({t})),say:'t:'+x.w,after:['t:'+x.w]});
+}
+/* read the word, feed its picture; the wrong pictures are words that look close */
+function readQ(set,pre,near){
+ const x=choose(set,y=>pre+y.w),c=shuffle(set.filter(y=>y.w!==x.w)).sort((a,b)=>near(b,x)-near(a,x)).slice(0,2);
+ ask({id:pre+x.w,t:x.w,b:`<span>${x.w}</span>`,end:emo(x.e)+`<span>${x.w}</span>`,o:shuffle([x,...c]).map(y=>({t:y.w,h:emo(y.e)})),after:['t:'+x.w]});
+}
+const nearEn=(a,b)=>[...a.w].filter((c,i)=>c===b.w[i]).length;
+const nearAr=(a,b)=>a.s.filter((c,i)=>c[0]===b.s[i][0]).length;
+/* which mark does the first letter carry? */
+function markQ(){
+ const x=choose(AR,y=>'m'+y.w),c=x.s[0][0];
+ ask({id:'m'+x.w,t:x.s[0],b:emo(x.e)+`<span class="wd"><u></u>${x.s[1]}${x.s[2]}</span>`,end:emo(x.e)+`<span>${x.w}</span>`,o:shuffle(MARKS).map(m=>({t:c+m})),say:'t:'+x.w,after:['t:'+x.w]});
+}
+/* spell it: place each letter with its mark, then see the letters join */
+function buildAr(set,pre){
+ const x=choose(set,y=>pre+y.w),i=x.k?1:0,c=x.s[i][0],extra=c+pick([...MARKS,'ْ'].filter(m=>m!==x.s[i][1]));
+ ask({id:pre+x.w,seq:x.s,b:emo(x.e)+`<span class="wd">${'<u></u>'.repeat(3)}</span>`,end:emo(x.e)+`<span>${x.w}</span>`,o:shuffle([...x.s,extra]).map(t=>({t})),say:'t:'+x.w,after:['t:'+x.w]});
+}
+LEVELS.letters={
+ ar:[{k:'mark',t:'فتحة وضمة وكسرة',x:'بَ بُ بِ',v:'letters',q:markQ},
+  {k:'spell',t:'اتهجّي الكلمة',x:'قَ+مَ+ر',v:'letters',q:()=>buildAr(AR.filter(x=>!x.k),'s')},
+  {k:'sukun',t:'كلمات بالسكون',x:'قِرْد',v:'letters',q:()=>buildAr(AR.filter(x=>x.k),'k')},
+  {k:'read',t:'اقري واختاري',x:'شَمْس '+emo('☀️'),v:'letters',q:()=>readQ(AR,'r',nearAr)},
+  {k:'abc',t:'مراجعة الحروف',x:'أ ب ت',v:'letters',q:()=>letterQ()}],
+ en:[{k:'short',t:'Short vowels',x:'c<span style="color:var(--rose)">a</span>t',v:'letters',q:()=>vowelQ(EN.short,'v')},
+  {k:'build',t:'Build the word',x:'d+o+g',v:'letters',q:buildEn},
+  {k:'reads',t:'Read and find',x:'sun '+emo('☀️'),v:'letters',q:()=>readQ(EN.short,'r',nearEn)},
+  {k:'long',t:'Long vowels',x:'c<span style="color:var(--rose)">a</span>k<span style="color:var(--rose)">e</span>',v:'letters',q:()=>vowelQ(EN.long,'l')},
+  {k:'readl',t:'Read long words',x:'bike '+emo('🚲'),v:'letters',q:()=>readQ(EN.long,'r',nearEn)},
+  {k:'abc',t:'Letters again',x:'A B C',v:'letters',q:()=>letterQ()}]
+};
+
+/* ---------- maths ---------- */
+const num=n=>st.lang==='ar'?String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(n);
+const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const reach=id=>[20,50,100][Math.min(2,Math.floor(know(id)/2))]; /* numbers grow as she gets them right */
+const near=(n,lo,hi)=>{const c=[n-1,n+1,n+10,n-10,n+2,n-2].filter(x=>x>=lo&&x<=hi);return shuffle([n,...shuffle(c.slice(0,4)).slice(0,2)]).map(x=>({t:num(x)}))};
+function seqQ(d){
+ const id=d>0?'up':'down',top=reach(id),a=rand(1,top-3),r=[a,a+1,a+2,a+3];if(d<0)r.reverse();const h=rand(1,3);
+ const row=f=>r.map((n,i)=>i===h?f(num(n)):`<span>${num(n)}</span>`).join('');
+ ask({id,t:num(r[h]),b:row(()=>'<span class="wd"><u></u></span>'),end:row(n=>`<span style="color:var(--rose)">${n}</span>`),o:near(r[h],0,100),tray:'wide'});
+}
+function cmpQ(){
+ const id='cmp',top=reach(id);let a=rand(1,top),b=Math.random()<.5?rand(1,top):Math.min(100,Math.max(1,a+pick([-10,-1,1,10])));if(a===b)b=a<100?a+1:a-1;
+ const t=a>b?'>':'<',big=Math.max(a,b),small=Math.min(a,b),row=m=>`<span>${num(a)}</span>${m}<span>${num(b)}</span>`,sg=c=>c==='>'?'&gt;':'&lt;';
+ ask({id,t,dir:'ltr',who:'croc',b:row('<span class="wd"><u></u></span>'),end:row(`<span style="color:var(--rose)">${sg(t)}</span>`),o:['>','<'].map(c=>({t:c,h:sg(c)})),w:st.lang==='ar'?`${num(big)} أكبر من ${num(small)}`:`${big} is bigger than ${small}`,after:[st.lang==='ar'?`t:${big} أكبر من ${small}`:`t:${big} is bigger than ${small}`]});
+}
+function sumQ(sign){
+ const id=sign>0?'add':'sub',top=know(id)<4?10:20,f=pick(['carrot','berry','apple']);let a,b,n;
+ if(sign>0){n=rand(2,top);a=rand(1,n-1);b=n-a}else{a=rand(2,top);b=rand(1,a-1);n=a-b}
+ const g=(k,out=0)=>`<span class="grp${Math.max(a,b,n)>10?" sm":""}" style="--c:${Math.min(Math.max(a,b,n)>10?(sign>0?7:10):5,k)}">${Array.from({length:k},(_,i)=>`<span class="${i>=k-out?'out':''}">${ART[f]}</span>`).join('')}</span>`;
+ const eq=r=>`<span>${num(a)}</span><span>${sign>0?'+':'−'}</span><span>${num(b)}</span><span>=</span>${r}`,help=sign>0?g(a)+g(b):g(a,b);
+ ask({id,t:num(n),b:`<span class="wd" style="gap:10px">${eq('<u></u>')}</span><span style="flex-basis:100%;display:flex;justify-content:center;gap:22px;padding-bottom:8px">${help}</span>`,end:`<span class="wd" style="gap:10px">${eq(`<span style="color:var(--rose)">${num(n)}</span>`)}</span>`,o:near(n,0,30),tray:'wide',after:n<=6?['num-'+n]:n<=10&&st.lang==='en'?['t:'+n]:[]});
+}
+LEVELS.numbers=[
+ {k:'up',t:{ar:'عدّي لقدّام',en:'Count up'},x:()=>[7,8,9].map(num).join(' '),v:'letters',q:()=>seqQ(1)},
+ {k:'down',t:{ar:'عدّي لورا',en:'Count down'},x:()=>[9,8,7].map(num).join(' '),v:'letters',q:()=>seqQ(-1)},
+ {k:'cmp',t:{ar:'أكبر وأصغر',en:'Bigger, smaller'},x:()=>`${num(8)} &gt; ${num(5)}`,ltr:1,v:'letters',q:cmpQ},
+ {k:'add',t:{ar:'الجمع',en:'Add'},x:()=>`${num(3)} + ${num(2)}`,v:'letters',q:()=>sumQ(1)},
+ {k:'sub',t:{ar:'الطرح',en:'Take away'},x:()=>`${num(5)} − ${num(2)}`,v:'letters',q:()=>sumQ(-1)},
+ {k:'basket',t:{ar:'السلة',en:'Basket'},x:()=>`<span style="display:inline-block;height:1.2em">${item('basket')}</span>`,q:()=>numberQ()}];
 
 /* ---------- numbers: fill the basket ---------- */
 let inB=0;
@@ -317,10 +446,10 @@ $('pad').addEventListener('keydown',e=>{if(e.key!==' '&&e.key!=='Enter')return;e
 $('princess').innerHTML=pic('princess');$('winP').innerHTML=pic('princess');let wave=0;
 $('princess').onclick=()=>{pose($('princess'),[[2,4,5,3][wave++%4],1500],[0]);fx.good();party(...mid($('princess')),14);say('hello')};
 document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>{st.lang=b.dataset.l;save();fx.pop();home();pose($('princess'),[2,1800],[0]);say('hello')});
-$('back').onclick=()=>{fx.pop();hush();home()};
+$('back').onclick=()=>{hush();if(lv)levels(mode);else{fx.pop();home()}};
 $('say').onclick=$('lb').onclick=$('nb').onclick=()=>say(sayNow);
 $('mute').onclick=()=>{st.mute=!st.mute;save();muteIcon();if(st.mute)hush();else fx.pop()};
-$('ok').onclick=check;$('again').onclick=()=>start(mode);$('toHome').onclick=home;
+$('ok').onclick=check;$('again').onclick=()=>start(mode,lv);$('toHome').onclick=home;
 addEventListener('resize',scene);addEventListener('contextmenu',e=>e.preventDefault());
 try{speechSynthesis.getVoices()}catch(e){}
 home();
