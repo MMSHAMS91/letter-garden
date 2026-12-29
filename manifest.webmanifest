@@ -1,0 +1,23 @@
+{
+ "name": "حديقة الحروف",
+ "short_name": "حديقة الحروف",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#dcd2ea",
+ "theme_color": "#dcd2ea",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
